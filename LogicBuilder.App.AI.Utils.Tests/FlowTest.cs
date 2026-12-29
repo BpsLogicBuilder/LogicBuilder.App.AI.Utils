@@ -1,11 +1,14 @@
 ﻿using AutoMapper;
+using LogicBuilder.App.AI.Utils.Builders;
 using LogicBuilder.App.AI.Utils.Interfaces;
 using LogicBuilder.App.AI.Utils.Mapping;
+using LogicBuilder.App.AI.Utils.Parameters;
 using LogicBuilder.App.AI.Utils.Requests;
 using LogicBuilder.App.AI.Utils.Responses;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
 using System.Diagnostics.CodeAnalysis;
 
 namespace LogicBuilder.App.AI.Utils.Tests
@@ -143,6 +146,16 @@ namespace LogicBuilder.App.AI.Utils.Tests
                 .AddTransient<IMapper>(sp => new Mapper(sp.GetRequiredService<AutoMapper.IConfigurationProvider>(), sp.GetService))
                 .AddLogging()
                 .AddChatHubFlowServices()
+                .AddTransient<IAgentCreator>(sp =>
+                {
+                    var creator = new Mock<IAgentCreator>();
+                    var client = new TestProjectClient();
+                    creator.Setup(c => c.CreateAgent(It.IsAny<AgentParameters>()))
+                        .Returns((AgentParameters parameters) => sp.GetRequiredService<IMapper>()
+                            .Map<AgentBuilder>(parameters, opts => opts.Items[MappingConstants.AI_PROJECT_CLIENT_CONTEXT] = client.Client)
+                            .Build());
+                    return creator.Object;
+                })
                 .BuildServiceProvider();
         }
         #endregion Helpers

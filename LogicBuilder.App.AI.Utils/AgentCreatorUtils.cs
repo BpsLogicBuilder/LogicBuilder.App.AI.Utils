@@ -10,5 +10,9 @@ namespace LogicBuilder.App.AI.Utils
         [AlsoKnownAs("CreateAgent")]
         public static AIAgent CreateAgent(IAgentCreator agentCreator, AgentParameters agentParameters)
             => agentCreator.CreateAgent(agentParameters);
+
+        [AlsoKnownAs("CreateAgentEvaluationRule")]
+        public static void CreateAgentEvaluationRule(IAgentCreator agentCreator, AgentEvaluationRuleBuilderParameters agentEvaluationRuleBuilderParameters) 
+            => agentCreator.CreateAgentEvaluationRule(agentEvaluationRuleBuilderParameters).GetAwaiter().GetResult();
     }
 }

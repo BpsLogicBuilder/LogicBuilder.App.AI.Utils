@@ -1,8 +1,9 @@
 ﻿using Azure.AI.Projects;
+using Azure.AI.Projects.Agents;
 using LogicBuilder.App.AI.Utils.Builders.Interfaces;
 using Microsoft.Agents.AI;
+using OpenAI.Responses;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace LogicBuilder.App.AI.Utils.Builders
 {
@@ -15,13 +16,20 @@ namespace LogicBuilder.App.AI.Utils.Builders
 
         public AIAgent Build()
         {
-            return projectClient.AsAIAgent
-            (
-                model: Model,
-                name: AgentName,
-                instructions: Instructions,
-                tools: [.. Tools.Select(t => t.Build())]
-            );
+            DeclarativeAgentDefinition definition = new(model: Model)
+            {
+                Instructions = Instructions
+            };
+
+            foreach (IAgentToolBuilder tool in Tools)
+                definition.Tools.Add(tool.Build().AsOpenAIResponseTool());
+
+            ProjectsAgentVersion agentVersion =
+                projectClient.AgentAdministrationClient.CreateAgentVersion(
+                    agentName: AgentName,
+                    options: new(definition));
+
+            return projectClient.AsAIAgent(agentVersion);
         }
     }
 }

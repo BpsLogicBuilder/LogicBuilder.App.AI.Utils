@@ -34,15 +34,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AutoMapper" Version="16.2.0" />
-		<PackageReference Include="LogicBuilder.App.Utils" Version="1.0.8" />
+		<PackageReference Include="AutoMapper" Version="17.0.0" />
+		<PackageReference Include="LogicBuilder.App.Utils" Version="1.0.9" />
 		<PackageReference Include="LogicBuilder.RulesDirector" Version="2.0.6" />
 		<PackageReference Include="Microsoft.Agents.AI.Foundry" Version="1.22.0-preview.260918.1" />
-		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.400" PrivateAssets="All" />
+		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
+		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
 		<PackageReference Include="MinVer" Version="8.0.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="System.Text.Json" Version="11.0.1" />
 	</ItemGroup>
 
 </Project>
