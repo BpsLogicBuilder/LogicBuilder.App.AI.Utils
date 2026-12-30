@@ -5,6 +5,7 @@ namespace LogicBuilder.App.AI.Utils.Parameters
 #pragma warning disable CS9113//used for configuration by reflection
     [ExcludeFromCodeCoverage]
     public class DummyAIUtilsParametersConstructor(
+        AgentEvaluationRuleBuilderParameters agentEvaluationRuleBuilderParameters,
         AgentParameters agentParameters,
         McpToolParameters mcpToolParameters,
         WebSearchToolParameters webSearchToolParameters)

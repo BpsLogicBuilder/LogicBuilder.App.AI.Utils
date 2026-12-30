@@ -39,7 +39,7 @@ namespace LogicBuilder.App.AI.Utils.Tests
             var agentMock = new Mock<AIAgent>();
             var fakeSession = new Mock<AgentSession>().Object;
             var agentResponse = new AgentResponse(new ChatMessage(ChatRole.Assistant, "raw response text"));
-            var serializedState = JsonDocument.Parse("""{"conversationId":"abc"}""").RootElement;
+            var serializedState = JsonElement.Parse("""{"conversationId":"abc"}""");
 
             agentMock
                 .Protected()
@@ -84,7 +84,7 @@ namespace LogicBuilder.App.AI.Utils.Tests
                 Annotations = [citation]
             };
             var agentResponse = new AgentResponse(new ChatMessage(ChatRole.Assistant, [textContent]));
-            var serializedState = JsonDocument.Parse("{}").RootElement;
+            var serializedState = JsonElement.Parse("{}");
 
             agentMock
                 .Protected()
@@ -119,7 +119,7 @@ namespace LogicBuilder.App.AI.Utils.Tests
         {
             var agentMock = new Mock<AIAgent>();
             var fakeSession = new Mock<AgentSession>().Object;
-            var serializedState = JsonDocument.Parse("""{"conversationId":"abc"}""").RootElement;
+            var serializedState = JsonElement.Parse("""{"conversationId":"abc"}""");
 
             agentMock
                 .Protected()
