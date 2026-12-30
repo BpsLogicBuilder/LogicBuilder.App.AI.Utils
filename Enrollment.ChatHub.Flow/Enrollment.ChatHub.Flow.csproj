@@ -7,6 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Rulesets\addagentevaluation.module" />
+    <None Remove="Rulesets\addagentevaluation.resources" />
     <None Remove="Rulesets\callterminateflow.module" />
     <None Remove="Rulesets\callterminateflow.resources" />
     <None Remove="Rulesets\initial.module" />
@@ -16,6 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Rulesets\addagentevaluation.module" />
+    <EmbeddedResource Include="Rulesets\addagentevaluation.resources" />
     <EmbeddedResource Include="Rulesets\callterminateflow.module" />
     <EmbeddedResource Include="Rulesets\callterminateflow.resources" />
     <EmbeddedResource Include="Rulesets\initial.module" />

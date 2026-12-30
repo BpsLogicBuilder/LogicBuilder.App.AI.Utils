@@ -12,6 +12,7 @@ namespace Microsoft.Extensions.DependencyInjection
         {
             return services
                 .AddAppUtilsServices()
+                .AddTransient<IAddAgentEvaluationFlowHelper, AddAgentEvaluationFlowHelper>()
                 .AddTransient<IAgentCreator, AgentCreator>()
                 .AddTransient<IAgentHandler, AgentHandler>()
                 .AddTransient<IFlowManager, FlowManager>()

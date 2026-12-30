@@ -39,7 +39,8 @@ namespace LogicBuilder.App.AI.Utils.Mapping
                         src.TargetAgentName,
                         context.Mapper.Map<List<EvaluationCriteria>>(src.EvaluationCriteria),
                         src.EvaluationRuleId,
-                        src.EvaluationRuleDescription
+                        src.EvaluationRuleDescription,
+                        src.EvaluationDisplayName
                     )
                 );
 

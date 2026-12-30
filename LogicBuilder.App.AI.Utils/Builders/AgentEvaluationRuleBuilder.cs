@@ -18,13 +18,15 @@ namespace LogicBuilder.App.AI.Utils.Builders
         string targetAgentName,
         List<EvaluationCriteria> evaluationCriteria,
         string evaluationRuleId,
-        string evaluationRuleDescription) : IAgentEvaluationRuleBuilder
+        string evaluationRuleDescription,
+        string evaluationDisplayName) : IAgentEvaluationRuleBuilder
     {
         private readonly AIProjectClient projectClient = projectClient;
         private readonly string targetAgentName = targetAgentName;
         private readonly List<EvaluationCriteria> evaluationCriteria = evaluationCriteria;
         private readonly string evaluationRuleId = evaluationRuleId;
         private readonly string evaluationRuleDescription = evaluationRuleDescription;
+        private readonly string evaluationDisplayName = evaluationDisplayName;
         private readonly ILogger<AgentEvaluationRuleBuilder> _logger = logger;
 
         public async Task AddContinuousEvaluationRuleAsync()
@@ -42,7 +44,7 @@ namespace LogicBuilder.App.AI.Utils.Builders
             )
             {
                 Filter = new EvaluationRuleFilter(agentName: targetAgentName),
-                DisplayName = $"Continuous Eval ({targetAgentName})",
+                DisplayName = evaluationDisplayName,
                 Description = evaluationRuleDescription
             };
 
@@ -98,7 +100,7 @@ namespace LogicBuilder.App.AI.Utils.Builders
 
                 var evalConfig = new
                 {
-                    name = $"Continuous Eval - {targetAgentName}",
+                    name = evaluationDisplayName,
                     data_source_config = new
                     {
                         type = "azure_ai_source",

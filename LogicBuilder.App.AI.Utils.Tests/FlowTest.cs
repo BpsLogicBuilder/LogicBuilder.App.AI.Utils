@@ -82,6 +82,30 @@ namespace LogicBuilder.App.AI.Utils.Tests
         }
 
         [Fact]
+        public void AddEvaluationFlow_Returns_Success()
+        {
+            //arrange
+            IAddAgentEvaluationFlowHelper helper = serviceProvider!.GetRequiredService<IAddAgentEvaluationFlowHelper>();
+
+            //act
+            AddAgentEvaluationResponse response = helper.RunFlow(new AddAgentEvaluationRequest("addagentevaluation"));
+
+            //assert
+            Assert.NotNull(response);
+            Assert.True(response.Success);
+        }
+
+        [Fact]
+        public void ReturnWithNullResponse_ReturnsErrorResponse_UsingAddEvaluationFlowelper()
+        {
+            //arrange
+            IAddAgentEvaluationFlowHelper helper = serviceProvider!.GetRequiredService<IAddAgentEvaluationFlowHelper>();
+
+            //act //assert
+            Assert.Throws<InvalidOperationException>(() => helper.RunFlow(new AddAgentEvaluationRequest("returnwithnullresponse")));
+        }
+
+        [Fact]
         public void CallTerminateFlow_ReturnsErrorResponse()
         {
             //arrange
@@ -150,10 +174,19 @@ namespace LogicBuilder.App.AI.Utils.Tests
                 {
                     var creator = new Mock<IAgentCreator>();
                     var client = new TestProjectClient();
-                    creator.Setup(c => c.CreateAgent(It.IsAny<AgentParameters>()))
-                        .Returns((AgentParameters parameters) => sp.GetRequiredService<IMapper>()
-                            .Map<AgentBuilder>(parameters, opts => opts.Items[MappingConstants.AI_PROJECT_CLIENT_CONTEXT] = client.Client)
-                            .Build());
+                    creator.Setup(c => c.CreateAgent(It.IsAny<AgentParameters>())).Returns
+                    (
+                        (AgentParameters parameters) => sp.GetRequiredService<IMapper>().Map<AgentBuilder>
+                        (
+                            parameters,
+                            opts => opts.Items[MappingConstants.AI_PROJECT_CLIENT_CONTEXT] = client.Client
+                        )
+                        .Build()
+                    );
+                    creator.Setup(c => c.CreateAgentEvaluationRule(It.IsAny<AgentEvaluationRuleBuilderParameters>())).Returns
+                    (
+                        Task.Run(() => { })
+                    );
                     return creator.Object;
                 })
                 .BuildServiceProvider();

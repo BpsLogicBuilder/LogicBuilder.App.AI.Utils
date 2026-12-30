@@ -7,11 +7,13 @@ namespace LogicBuilder.App.AI.Utils.Parameters
         string targetAgentName,
         List<EvaluationCriteriaParameters> evaluationCriteria,
         string evaluationRuleId,
-        string evaluationRuleDescription) : IAgentEvaluationRuleBuilderParameters
+        string evaluationRuleDescription,
+        string evaluationDisplayName) : IAgentEvaluationRuleBuilderParameters
     {
         public string TargetAgentName { get; } = targetAgentName;
         public List<EvaluationCriteriaParameters> EvaluationCriteria { get; } = evaluationCriteria;
         public string EvaluationRuleId { get; } = evaluationRuleId;
         public string EvaluationRuleDescription { get; } = evaluationRuleDescription;
+        public string EvaluationDisplayName{ get; } = evaluationDisplayName;
     }
 }

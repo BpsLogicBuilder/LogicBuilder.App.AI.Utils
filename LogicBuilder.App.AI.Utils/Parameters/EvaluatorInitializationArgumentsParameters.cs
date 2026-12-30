@@ -1,7 +1,7 @@
 ﻿namespace LogicBuilder.App.AI.Utils.Parameters
 {
-    public class EvaluatorInitializationArgumentsParameters(string deploymentName)
+    public class EvaluatorInitializationArgumentsParameters(string judgeModelDeployment)
     {
-        public string JudgeModelDeployment { get; } = deploymentName;
+        public string JudgeModelDeployment { get; } = judgeModelDeployment;
     }
 }

@@ -213,7 +213,8 @@ namespace LogicBuilder.App.AI.Utils.Tests
             "agent-name",
             [],
             "rule-123",
-            "test evaluation rule"
+            "test evaluation rule",
+            "Continuous Eval - agent-name"
         );
 
         private static AgentEvaluationRuleBuilder CreateAgentEvaluationRuleBuilder(
@@ -243,7 +244,8 @@ namespace LogicBuilder.App.AI.Utils.Tests
                 parameters.TargetAgentName,
                 [],
                 parameters.EvaluationRuleId,
-                parameters.EvaluationRuleDescription
+                parameters.EvaluationRuleDescription,
+                parameters.EvaluationDisplayName
             );
         }
 

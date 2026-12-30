@@ -20,6 +20,7 @@ namespace LogicBuilder.App.AI.Utils.Tests
         private const string AgentName = "test-agent";
         private const string RuleId = "test-rule";
         private const string Description = "test description";
+        private const string DisplayName = "Continuous Eval - test-agent";
         private readonly Mock<EvaluationRules> rules = new();
         private readonly Mock<ProjectOpenAIClient> openAI = new();
         private readonly Mock<EvaluationClient> evaluations = new();
@@ -196,7 +197,7 @@ namespace LogicBuilder.App.AI.Utils.Tests
             openAI.Verify(c => c.GetEvaluationClient(), Times.Never);
         }
 
-        private AgentEvaluationRuleBuilder CreateBuilder() => new(logger.Object, project.Object, AgentName, criteria, RuleId, Description);
+        private AgentEvaluationRuleBuilder CreateBuilder() => new(logger.Object, project.Object, AgentName, criteria, RuleId, Description, DisplayName);
 
         private static EvaluationRule ExistingRule(EvaluationRuleAction action, string id = RuleId) =>
             AzureAIProjectsModelFactory.EvaluationRule(id, "old name", "old description", action, null, EvaluationRuleEventType.ResponseCompleted, true, null);
@@ -240,7 +241,7 @@ namespace LogicBuilder.App.AI.Utils.Tests
             Assert.True(rule.Enabled);
             Assert.NotNull(rule.Filter);
             Assert.Equal(AgentName, rule.Filter.AgentName);
-            Assert.Equal("Continuous Eval (test-agent)", rule.DisplayName);
+            Assert.Equal("Continuous Eval - test-agent", rule.DisplayName);
             Assert.Equal(Description, rule.Description);
         }
 

@@ -85,7 +85,8 @@ namespace LogicBuilder.App.AI.Utils.Tests
                 "SupportAgent",
                 [criteriaParameters],
                 "rule-123",
-                "Evaluate support responses"
+                "Evaluate support responses",
+                "Continuous Eval - SupportAgent"
             );
             IMapper mapper = serviceProvider.GetRequiredService<IMapper>();
             AIProjectClient projectClient = new(endpoint: new Uri("http://www.google.com"), tokenProvider: new DefaultAzureCredential());
@@ -106,6 +107,7 @@ namespace LogicBuilder.App.AI.Utils.Tests
             Assert.Equal("SupportAgent", GetPrivateField<string>(ruleBuilder, "targetAgentName"));
             Assert.Equal("rule-123", GetPrivateField<string>(ruleBuilder, "evaluationRuleId"));
             Assert.Equal("Evaluate support responses", GetPrivateField<string>(ruleBuilder, "evaluationRuleDescription"));
+            Assert.Equal("Continuous Eval - SupportAgent", GetPrivateField<string>(ruleBuilder, "evaluationDisplayName"));
 
             var criteria = Assert.IsType<List<EvaluationCriteria>>(GetPrivateField<List<EvaluationCriteria>>(ruleBuilder, "evaluationCriteria"));
             EvaluationCriteria criterion = Assert.Single(criteria);

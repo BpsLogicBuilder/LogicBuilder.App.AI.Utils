@@ -1,3 +1,4 @@
+* 2026-12-29 - AB#296: Add agent evaluation flow helper.
 * 2026-12-29 - AB#296: Add agent evaluation rule builder.
 * 2026-10-13 - AB#233: Reference the current commit for pre-release versioning.
 * 2026-10-13 - AB#233: Removing DefaultAzureCredentialOptions.
